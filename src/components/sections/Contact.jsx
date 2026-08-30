@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 
 const projectTypes = [
   "Commercial / Brand",
-  "Music Video",
   "Event / Festival",
   "Fashion / Editorial",
   "Color Grading & Post",
