@@ -1,12 +1,20 @@
+import { motion } from "framer-motion";
+
 export default function Button({ children, href, variant = "primary", className = "", ...props }) {
-  const base = "inline-flex items-center justify-center rounded-full text-xs font-semibold uppercase tracking-wider transition-all px-5 py-2.5";
+  const base = "group inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50";
   const styles = variant === "primary"
-    ? "bg-neutral-100 text-neutral-950 hover:bg-neutral-300"
-    : "border border-neutral-800 bg-neutral-900/60 text-neutral-200 hover:bg-neutral-800 hover:text-white";
+    ? "bg-[#f3efe5] text-[#080807] hover:bg-[#e7b56a]"
+    : "border border-white/15 bg-white/[0.035] text-stone-200 hover:border-white/30 hover:bg-white/[0.07]";
+
+  const motionProps = {
+    whileHover: { y: -2 },
+    whileTap: { scale: 0.98 },
+    transition: { duration: 0.18 },
+  };
 
   return href ? (
-    <a href={href} className={`${base} ${styles} ${className}`} {...props}>{children}</a>
+    <motion.a href={href} className={`${base} ${styles} ${className}`} {...motionProps} {...props}>{children}</motion.a>
   ) : (
-    <button className={`${base} ${styles} ${className}`} {...props}>{children}</button>
+    <motion.button className={`${base} ${styles} ${className}`} {...motionProps} {...props}>{children}</motion.button>
   );
 }

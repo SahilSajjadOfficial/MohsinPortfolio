@@ -1,82 +1,57 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import profileImg from "../../assets/images/profile.jpg";
+import Button from "../ui/Button";
+import { fadeUp, motionEase, stagger } from "../../lib/motion";
 
 export default function Hero() {
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, 40]);
+
   return (
-    <section id="hero" className="relative pt-32 pb-16 overflow-hidden">
-      <div className="grid lg:grid-cols-12 gap-12 items-center">
-        {/* Left Column Text */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="lg:col-span-7 space-y-6 text-left"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 backdrop-blur-md text-[11px] font-mono tracking-widest text-neutral-300">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            DIRECTOR OF PHOTOGRAPHY & COLORIST
-          </div>
+    <section ref={sectionRef} id="hero" className="relative min-h-[760px] pb-24 pt-32 sm:pt-36 lg:flex lg:min-h-screen lg:items-center lg:py-32">
+      <div className="grid w-full items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+        <motion.div variants={stagger} initial="hidden" animate="visible" className="relative z-10">
+          <motion.div variants={fadeUp} transition={{ duration: 0.6, ease: motionEase }} className="flex items-center gap-3">
+            <span className="h-px w-10 bg-amber-300/70" />
+            <span className="eyebrow">Available for select productions · 2026</span>
+          </motion.div>
 
-          <h1 className="text-5xl sm:text-7xl font-black uppercase tracking-tight text-white leading-[1.05]">
-            Crafting <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-neutral-200 via-neutral-400 to-neutral-700">
-              Moving Visuals.
-            </span>
-          </h1>
+          <motion.h1 variants={fadeUp} transition={{ duration: 0.75, ease: motionEase }} className="display-type mt-7 max-w-4xl text-[clamp(4.3rem,11vw,9.6rem)] leading-[0.78] text-stone-100">
+            Light.
+            <span className="ml-[0.18em] block italic text-stone-500">Motion.</span>
+            <span className="block">Feeling.</span>
+          </motion.h1>
 
-          <p className="max-w-xl text-neutral-400 text-sm sm:text-base leading-relaxed">
-            Framing high-energy commercial campaigns, music visuals, and live event productions. Specialized in high-dynamic-range color grading and intentional pacing.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <motion.a
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              href="#shoots"
-              className="rounded-full bg-white px-7 py-3 text-xs font-bold uppercase tracking-widest text-black shadow-[0_0_20px_rgba(255,255,255,0.2)]"
-            >
-              Documented Work ↓
-            </motion.a>
-            <motion.a
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              href="#contact"
-              className="rounded-full border border-white/10 bg-white/[0.04] px-7 py-3 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm hover:border-white/20"
-            >
-              Initiate Booking
-            </motion.a>
-          </div>
+          <motion.div variants={fadeUp} transition={{ duration: 0.65, ease: motionEase }} className="mt-9 grid max-w-2xl gap-6 border-t border-white/10 pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
+            <p className="max-w-lg text-sm leading-7 text-stone-400 sm:text-base">
+              Muhammad Mohsin is a director of photography and colorist shaping commercial films, live performances, and culture-led stories with purposeful images.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Button href="#shoots">View selected work <span aria-hidden="true">↓</span></Button>
+              <Button href="#contact" variant="secondary">Book a shoot</Button>
+            </div>
+          </motion.div>
         </motion.div>
 
-        {/* Right Column: Viewfinder Portrait */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="lg:col-span-5 flex justify-center"
-        >
-          <div className="relative w-full max-w-sm aspect-[4/5] rounded-3xl overflow-hidden border border-white/10 bg-neutral-900 shadow-2xl group">
-            {/* Viewfinder Target Brackets */}
-            <div className="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-white/50 z-10 pointer-events-none" />
-            <div className="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-white/50 z-10 pointer-events-none" />
-            <div className="absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-white/50 z-10 pointer-events-none" />
-            <div className="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-white/50 z-10 pointer-events-none" />
-
-            <img
-              src={profileImg}
-              alt="Mohsin"
-              className="w-full h-full object-cover grayscale contrast-125 transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-transparent to-transparent pointer-events-none" />
-
-            <div className="absolute bottom-4 inset-x-4 z-10 flex justify-between items-center text-[10px] font-mono text-neutral-300 bg-neutral-900/60 backdrop-blur-md px-3 py-2 rounded-xl border border-white/10">
-              <span className="flex items-center gap-1.5 text-rose-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-ping" />
-                REC 4K
-              </span>
-              <span>23.98 FPS · S-LOG3</span>
+        <motion.div initial={{ opacity: 0, clipPath: "inset(12% 0 0 0 round 28px)" }} animate={{ opacity: 1, clipPath: "inset(0% 0 0 0 round 28px)" }} transition={{ duration: 1, delay: 0.15, ease: motionEase }} className="relative mx-auto w-full max-w-xl lg:max-w-none">
+          <div className="absolute -inset-5 -z-10 rounded-[2.2rem] bg-amber-300/[0.05] blur-2xl" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/12 bg-stone-900 shadow-[0_35px_100px_rgba(0,0,0,0.48)]">
+            <motion.img style={{ y: imageY }} src={profileImg} alt="Muhammad Mohsin, director of photography and colorist" width="1600" height="1512" fetchPriority="high" className="h-[108%] w-full object-cover object-[52%_38%] saturate-[0.78] contrast-[1.06]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-amber-100/[0.04]" />
+            <div className="absolute inset-4 rounded-[1.2rem] border border-white/20" aria-hidden="true">
+              <span className="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/25" />
+              <span className="absolute left-1/2 top-1/2 h-px w-12 -translate-x-1/2 bg-white/20" />
+              <span className="absolute left-1/2 top-1/2 h-12 w-px -translate-y-1/2 bg-white/20" />
             </div>
+            <div className="absolute inset-x-7 bottom-7 flex items-end justify-between gap-4">
+              <div><p className="font-mono text-[9px] uppercase tracking-[0.22em] text-stone-400">Current frame</p><p className="mt-1 text-sm font-medium text-stone-100">Peshawar · Islamabad · Worldwide</p></div>
+              <div className="rounded-full border border-red-300/25 bg-black/35 px-3 py-1.5 font-mono text-[9px] tracking-widest text-red-200 backdrop-blur"><span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-red-400" />REC 4K</div>
+            </div>
+          </div>
+          <div className="absolute -bottom-7 -left-3 rounded-xl border border-white/10 bg-[#0d0d0b]/90 px-4 py-3 backdrop-blur-xl sm:-left-8">
+            <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-stone-500">Capture profile</p><p className="mt-1 text-xs text-stone-300">23.98 FPS · S-LOG3 · 10-BIT</p>
           </div>
         </motion.div>
       </div>

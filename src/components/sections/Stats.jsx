@@ -1,61 +1,46 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { statsData } from "../../data/statsData";
+import { fadeUp, motionEase, stagger } from "../../lib/motion";
 
-function Counter({ targetValue }) {
-  const numericTarget = parseInt(targetValue.replace(/\D/g, ""), 10) || 0;
+function Counter({ targetValue, active }) {
+  const numericTarget = Number.parseInt(targetValue.replace(/\D/g, ""), 10) || 0;
   const suffix = targetValue.replace(/[0-9]/g, "");
+  const reducedMotion = useReducedMotion();
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    let start = 0;
-    const duration = 1600;
-    const stepTime = 16;
-    const totalSteps = duration / stepTime;
-    const stepIncrement = numericTarget / totalSteps;
+    if (!active) return undefined;
+    if (reducedMotion) return undefined;
+    let frame;
+    const startedAt = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - startedAt) / 1200, 1);
+      setCount(Math.floor(numericTarget * (1 - (1 - progress) ** 3)));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [active, numericTarget, reducedMotion]);
 
-    const timer = setInterval(() => {
-      start += stepIncrement;
-      if (start >= numericTarget) {
-        setCount(numericTarget);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, stepTime);
-
-    return () => clearInterval(timer);
-  }, [numericTarget]);
-
-  return <span>{count}{suffix}</span>;
+  return <>{reducedMotion ? numericTarget : count}{suffix}</>;
 }
 
 export default function Stats() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
+
   return (
-    <section id="stats" className="py-16">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <section ref={sectionRef} id="stats" aria-label="Production statistics" className="border-y border-white/10 py-5">
+      <motion.div variants={stagger} initial="hidden" animate={isInView ? "visible" : "hidden"} className="grid grid-cols-2 lg:grid-cols-4">
         {statsData.map((item, index) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            whileHover={{ y: -6, borderColor: "rgba(255,255,255,0.25)" }}
-            className="rounded-2xl border border-white/5 bg-neutral-900/40 p-6 backdrop-blur-sm transition-colors"
-          >
-            <div className="font-mono text-4xl sm:text-5xl font-black text-white">
-              <Counter targetValue={item.value} />
-            </div>
-            <h3 className="mt-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-neutral-200">
-              {item.label}
-            </h3>
-            <p className="mt-1 text-xs text-neutral-400 font-light leading-relaxed">
-              {item.description}
-            </p>
-          </motion.div>
+          <motion.article key={item.id} variants={fadeUp} transition={{ duration: 0.55, ease: motionEase }} className={`px-3 py-7 sm:px-6 ${index % 2 !== 0 ? "border-l border-white/10" : ""} ${index > 1 ? "border-t border-white/10 lg:border-t-0" : ""} ${index === 2 ? "lg:border-l" : ""}`}>
+            <p className="display-type text-4xl text-stone-100 sm:text-5xl lg:text-6xl"><Counter targetValue={item.value} active={isInView} /></p>
+            <h2 className="mt-3 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-200/80">{item.label}</h2>
+            <p className="mt-2 max-w-[13rem] text-xs leading-5 text-stone-500">{item.description}</p>
+          </motion.article>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }

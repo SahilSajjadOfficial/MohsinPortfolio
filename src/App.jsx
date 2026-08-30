@@ -8,9 +8,12 @@ import Contact from "./components/sections/Contact";
 import Footer from "./components/layout/Footer";
 export default function App() {
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 selection:bg-neutral-800 selection:text-white">
+    <div className="site-shell min-h-screen text-stone-100 selection:bg-amber-300 selection:text-stone-950">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <div className="ambient-light ambient-light--top" aria-hidden="true" />
+      <div className="ambient-light ambient-light--side" aria-hidden="true" />
       <Navbar />
-      <main className="mx-auto max-w-6xl px-6 space-y-8">
+      <main id="main-content" className="relative z-10 mx-auto max-w-[78rem] px-5 sm:px-8 lg:px-10">
         <Hero />
         <Stats />
         <Shoots />

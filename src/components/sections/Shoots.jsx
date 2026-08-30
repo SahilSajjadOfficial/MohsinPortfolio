@@ -1,94 +1,39 @@
 import { motion } from "framer-motion";
 import { shootsData } from "../../data/shootsData";
+import SectionHeading from "../ui/SectionHeading";
+import { fadeUp, motionEase, revealViewport, stagger } from "../../lib/motion";
 
 export default function Shoots() {
   return (
-    <section id="shoots" className="py-20 relative">
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="mb-14 text-left"
-      >
-        <span className="font-mono text-xs uppercase tracking-widest text-violet-400 font-semibold">
-          Production Journey
-        </span>
-        <h2 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white mt-1">
-          Event Coverage & Shoots
-        </h2>
-      </motion.div>
+    <section id="shoots" className="py-28 sm:py-36">
+      <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHeading eyebrow="Selected work · 2024—25" title="Stories built frame by frame." description="A field log spanning commercial launches, live performance, fashion, and high-pressure event production." />
+          <div className="mt-10 hidden items-center gap-3 text-xs text-stone-500 lg:flex"><span className="h-2 w-2 rounded-full bg-[#8bd9d4] shadow-[0_0_12px_rgba(139,217,212,0.55)]" /><span>Production archive online</span></div>
+        </div>
 
-      {/* Timeline Wrapper */}
-      <div className="relative">
-        {shootsData.map((shoot, idx) => (
-          <motion.div
-            key={shoot.id}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: idx * 0.1 }}
-            className="relative flex items-start gap-6 sm:gap-8 pb-12 last:pb-0"
-          >
-            {/* Continuous Vertical Beam Line */}
-            {idx !== shootsData.length - 1 && (
-              <div className="absolute left-[17px] top-10 bottom-0 w-[2px] bg-gradient-to-b from-violet-500/50 via-violet-500/20 to-transparent pointer-events-none" />
-            )}
-
-            {/* Glowing Concentric Node */}
-            <div className="relative flex-shrink-0 flex items-center justify-center w-9 h-9 mt-1">
-              {/* Outer Neon Glow */}
-              <div className="absolute inset-0 rounded-full bg-violet-600/30 blur-md animate-pulse" />
-
-              {/* Outer Ring */}
-              <div className="absolute inset-0 rounded-full border-2 border-violet-500 bg-neutral-950 shadow-[0_0_15px_rgba(139,92,246,0.6)]" />
-
-              {/* Inner Middle Ring */}
-              <div className="w-5 h-5 rounded-full border border-violet-300 bg-violet-900/60" />
-
-              {/* Center Dot */}
-              <div className="absolute w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_8px_#67e8f9]" />
-            </div>
-
-            {/* Timeline Card */}
-            <div className="flex-1 rounded-2xl border border-white/5 bg-neutral-900/40 p-6 sm:p-7 backdrop-blur-md transition-all duration-300 hover:border-violet-500/30 hover:bg-neutral-900/60 hover:shadow-[0_0_30px_-10px_rgba(139,92,246,0.15)]">
-              {/* Card Header: Title + Date Badge */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                  {shoot.title}
-                </h3>
-                <span className="self-start sm:self-auto inline-block rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-violet-300">
-                  {shoot.year}
-                </span>
+        <motion.ol variants={stagger} initial="hidden" whileInView="visible" viewport={revealViewport} className="border-t border-white/10">
+          {shootsData.map((shoot, index) => (
+            <motion.li key={shoot.id} variants={fadeUp} transition={{ duration: 0.6, ease: motionEase }} className="group relative border-b border-white/10 py-7 sm:py-9">
+              <div className="grid gap-4 sm:grid-cols-[3.5rem_1fr_auto] sm:items-start sm:gap-6">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-stone-600">0{index + 1}</span>
+                <div>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <h3 className="text-xl font-medium tracking-tight text-stone-100 transition-colors group-hover:text-amber-100 sm:text-2xl">{shoot.title}</h3>
+                    <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[8px] uppercase tracking-wider text-stone-500">{shoot.category}</span>
+                  </div>
+                  <p className="mt-2 text-sm text-[#8bd9d4]">{shoot.client}</p>
+                  <div className="mt-5 grid gap-4 text-xs leading-6 text-stone-400 md:grid-cols-2">
+                    <p><span className="mb-1 block font-mono text-[8px] uppercase tracking-[0.18em] text-stone-600">Role</span>{shoot.role}</p>
+                    <p><span className="mb-1 block font-mono text-[8px] uppercase tracking-[0.18em] text-stone-600">Deliverables</span>{shoot.deliverables}</p>
+                  </div>
+                </div>
+                <span className="font-mono text-xs text-amber-200/70">{shoot.year}</span>
               </div>
-
-              {/* Sub-Header: Role & Client */}
-              <div className="mt-1">
-                <span className="text-sm font-medium text-sky-400">
-                  {shoot.client}
-                </span>
-                <span className="text-xs text-neutral-500"> — {shoot.category}</span>
-              </div>
-
-              {/* Bullet Points */}
-              <ul className="mt-5 space-y-2.5 text-xs sm:text-sm text-neutral-300">
-                <li className="flex items-start gap-2.5 leading-relaxed">
-                  <span className="text-violet-400 text-xs mt-0.5 select-none">▹</span>
-                  <span>
-                    Executed full on-set cinematography and multi-angle camera framing as <strong className="text-white font-medium">{shoot.role}</strong>.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5 leading-relaxed">
-                  <span className="text-violet-400 text-xs mt-0.5 select-none">▹</span>
-                  <span>
-                    Managed color grading pipeline and master exports: <span className="text-neutral-400">{shoot.deliverables}</span>.
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </motion.div>
-        ))}
+              <span className="absolute bottom-[-1px] left-0 h-px w-0 bg-amber-200/60 transition-[width] duration-500 group-hover:w-full" aria-hidden="true" />
+            </motion.li>
+          ))}
+        </motion.ol>
       </div>
     </section>
   );
