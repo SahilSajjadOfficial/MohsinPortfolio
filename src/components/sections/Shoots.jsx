@@ -5,7 +5,7 @@ import { fadeUp, motionEase, revealViewport, stagger } from "../../lib/motion";
 
 export default function Shoots() {
   return (
-    <section id="shoots" className="py-28 sm:py-36">
+    <section id="shoots" className="my-24 rounded-[1.75rem] border border-white/10 bg-[#0d0d0b]/95 px-5 py-16 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:my-32 sm:px-8 sm:py-20 lg:px-10">
       <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading eyebrow="Selected work · 2024—25" title="Stories built frame by frame." description="A field log spanning commercial launches, live performance, fashion, and high-pressure event production." />

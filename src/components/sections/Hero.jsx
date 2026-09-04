@@ -14,7 +14,7 @@ export default function Hero() {
       <div className="grid w-full items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
         <motion.div variants={stagger} initial="hidden" animate="visible" className="relative z-10">
           <motion.div variants={fadeUp} transition={{ duration: 0.6, ease: motionEase }} className="flex items-center gap-3">
-            <span className="h-px w-10 bg-amber-300/70" />
+            <span className="h-px w-10 bg-stone-500" />
             <span className="eyebrow">Available for select productions · 2026</span>
           </motion.div>
 
@@ -29,7 +29,7 @@ export default function Hero() {
               Muhammad Mohsin is a director of photography and colorist shaping commercial films, live performances, and culture-led stories with purposeful images.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button href="#shoots">View selected work <span aria-hidden="true">↓</span></Button>
+              <Button href="#shoots" variant="stone"> View Selected work <span aria-hidden="true">↓</span></Button>
               <Button href="#contact" variant="secondary">Book a shoot</Button>
             </div>
           </motion.div>

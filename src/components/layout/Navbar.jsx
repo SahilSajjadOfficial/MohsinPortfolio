@@ -7,6 +7,10 @@ const navItems = [
   { name: "About", href: "#hero" },
   { name: "Metrics", href: "#stats" },
   { name: "Work", href: "#shoots" },
+  { name: "Brands", href: "#brand-collabs" },
+  { name: "Clients", href: "#client-work" },
+  { name: "Social", href: "#social-work" },
+  { name: "University", href: "#university-club" },
   { name: "Craft", href: "#skills" },
   { name: "Toolkit", href: "#tools" },
 ];
@@ -66,7 +70,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button href="#contact" className="hidden sm:inline-flex">Start a project <span aria-hidden="true">↗</span></Button>
+            <Button href="#contact" variant="secondary" className="hidden bg-[#151410] shadow-lg shadow-black/25 sm:inline-flex">Start a project <span aria-hidden="true">↗</span></Button>
             <button type="button" className="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-stone-200 transition hover:border-white/25 hover:bg-white/[0.05] lg:hidden" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen((open) => !open)}>
               <span className="relative h-4 w-5" aria-hidden="true">
                 <span className={`absolute left-0 top-1 h-px w-5 bg-current transition-transform ${menuOpen ? "translate-y-1 rotate-45" : ""}`} />
@@ -85,7 +89,7 @@ export default function Navbar() {
                     <span>{item.name}</span><span className="font-mono text-[10px] text-stone-600">0{index + 1}</span>
                   </a>
                 ))}
-                <Button href="#contact" onClick={() => setMenuOpen(false)} className="mt-2 w-full sm:hidden">Start a project</Button>
+                <Button href="#contact" variant="secondary" onClick={() => setMenuOpen(false)} className="mt-2 w-full bg-[#151410] shadow-lg shadow-black/25 sm:hidden">Start a project</Button>
               </div>
             </motion.div>
           )}

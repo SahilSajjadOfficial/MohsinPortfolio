@@ -2,6 +2,7 @@ import Navbar from "./components/layout/Navbar";
 import Hero from "./components/sections/Hero";
 import Stats from "./components/sections/Stats";
 import Shoots from "./components/sections/Shoots";
+import PortfolioSections from "./components/sections/PortfolioSections";
 import Skills from "./components/sections/Skills";
 import Tools from "./components/sections/Tools";
 import Contact from "./components/sections/Contact";
@@ -17,6 +18,7 @@ export default function App() {
         <Hero />
         <Stats />
         <Shoots />
+        <PortfolioSections />
         <Skills />
         <Tools />
         <Contact />

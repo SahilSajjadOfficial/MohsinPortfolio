@@ -5,7 +5,6 @@ import SectionHeading from "../ui/SectionHeading";
 import { fadeUp, motionEase, revealViewport } from "../../lib/motion";
 
 const projectTypes = ["Commercial / Brand", "Event / Festival", "Fashion / Editorial", "Color Grading & Post"];
-const budgetTiers = ["<$1,000", "$1,000 – $3,000", "$3,000 – $7,000", "$7,000+"];
 
 function Field({ label, name, type = "text", placeholder, required = false }) {
   return (
@@ -34,7 +33,6 @@ function ChoiceGroup({ legend, name, options, value, onChange, columns = "sm:gri
 
 export default function Contact() {
   const [selectedType, setSelectedType] = useState(projectTypes[0]);
-  const [selectedBudget, setSelectedBudget] = useState(budgetTiers[1]);
   const [status, setStatus] = useState("idle");
   const resetTimer = useRef(null);
 
@@ -55,7 +53,6 @@ export default function Contact() {
       setStatus("success");
       form.reset();
       setSelectedType(projectTypes[0]);
-      setSelectedBudget(budgetTiers[1]);
       resetTimer.current = setTimeout(() => setStatus("idle"), 6000);
     } catch {
       setStatus("error");
@@ -88,7 +85,6 @@ export default function Contact() {
           <ChoiceGroup legend="01 · Project scope" name="project_scope" options={projectTypes} value={selectedType} onChange={setSelectedType} />
           <div className="grid gap-5 sm:grid-cols-2"><Field label="Name / organization" name="name" placeholder="Your name or company" required /><Field label="Email address" name="email" type="email" placeholder="you@company.com" required /></div>
           <div className="grid gap-5 sm:grid-cols-2"><Field label="Shoot location" name="location" placeholder="City or venue" /><Field label="Target date" name="date" type="date" /></div>
-          <ChoiceGroup legend="02 · Estimated budget" name="budget_allocation" options={budgetTiers} value={selectedBudget} onChange={setSelectedBudget} columns="sm:grid-cols-4" />
           <label className="block"><span className="mb-2 block font-mono text-[9px] uppercase tracking-[0.17em] text-stone-500">Project brief and deliverables <span className="ml-1 text-amber-200" aria-hidden="true">*</span></span><textarea className="field-control min-h-32 resize-y" name="message" placeholder="Tell me about the story, audience, intended formats, and any references..." required aria-required="true" /></label>
           <input type="checkbox" name="botcheck" className="hidden" tabIndex="-1" autoComplete="off" />
 
